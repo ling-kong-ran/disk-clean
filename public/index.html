@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Disk Clean</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="toolbar" aria-label="扫描控制">
+        <div>
+          <h1>Disk Clean</h1>
+          <p>后台递归扫描，动态查看已扫描目录</p>
+        </div>
+        <form id="scan-form" class="scan-form">
+          <label for="drive-select">盘符</label>
+          <select id="drive-select"></select>
+          <label for="path-input">路径</label>
+          <input id="path-input" name="path" autocomplete="off" spellcheck="false">
+          <button id="scan-button" type="submit">开始扫描</button>
+          <button id="pause-button" class="secondary" type="button" disabled>暂停</button>
+          <button id="resume-button" class="secondary" type="button" disabled>继续</button>
+        </form>
+      </section>
+
+      <section class="status-row" aria-live="polite">
+        <div class="metric">
+          <span>当前查看路径</span>
+          <strong id="current-path">-</strong>
+        </div>
+        <div class="metric">
+          <span>扫描状态</span>
+          <strong id="scan-status">-</strong>
+        </div>
+        <div class="metric">
+          <span>已统计大小</span>
+          <strong id="total-size">-</strong>
+        </div>
+        <div class="metric">
+          <span>目录进度</span>
+          <strong id="directory-progress">-</strong>
+        </div>
+        <div class="metric">
+          <span>访问异常</span>
+          <strong id="error-count">-</strong>
+        </div>
+      </section>
+
+      <nav id="breadcrumbs" class="breadcrumbs" aria-label="路径导航"></nav>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>名称</th>
+              <th>类型</th>
+              <th>扫描</th>
+              <th class="size-col">当前大小</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="result-body">
+            <tr>
+              <td colspan="5" class="empty">选择盘符或输入路径后开始扫描</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
